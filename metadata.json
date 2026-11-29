@@ -1,0 +1,6 @@
+{
+  "name": "Volt & Lease",
+  "description": "Electronics marketplace to buy, rent, and list studio-grade hardware with real-time availability management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

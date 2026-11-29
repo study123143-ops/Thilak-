@@ -1,0 +1,660 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated marketplace user profile containing private account details.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Device": {
+      "title": "Device",
+      "description": "Electronic device listed for purchase and/or daily rental.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Laptops & Compute",
+            "Cameras & Optics",
+            "Audio & Studio",
+            "Drones & Field",
+            "Tablets & Display",
+            "Gaming & VR"
+          ]
+        },
+        "condition": {
+          "type": "string",
+          "enum": ["Brand New", "Mint", "Like New", "Good"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "specs": {
+          "type": "array"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300000
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "buyPrice": {
+          "type": "number"
+        },
+        "rentPricePerDay": {
+          "type": "number"
+        },
+        "forSale": {
+          "type": "boolean"
+        },
+        "forRent": {
+          "type": "boolean"
+        },
+        "availabilityStatus": {
+          "type": "string",
+          "enum": ["available", "paused", "rented", "sold"]
+        },
+        "stock": {
+          "type": "integer"
+        },
+        "blockedDates": {
+          "type": "array"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "brand",
+        "category",
+        "condition",
+        "description",
+        "specs",
+        "imageUrl",
+        "originalPrice",
+        "buyPrice",
+        "rentPricePerDay",
+        "forSale",
+        "forRent",
+        "availabilityStatus",
+        "stock",
+        "blockedDates",
+        "ownerId",
+        "ownerName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Rental": {
+      "title": "Rental",
+      "description": "Rental reservation for an electronic device.",
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "deviceImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300000
+        },
+        "renterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "renterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "startDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "endDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "days": {
+          "type": "integer"
+        },
+        "rentPricePerDay": {
+          "type": "number"
+        },
+        "depositAmount": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "deviceId",
+        "deviceTitle",
+        "deviceImage",
+        "renterId",
+        "renterName",
+        "ownerId",
+        "ownerName",
+        "startDate",
+        "endDate",
+        "days",
+        "rentPricePerDay",
+        "depositAmount",
+        "totalAmount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Direct purchase order for an electronic device.",
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "deviceImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300000
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["card", "cod"]
+        },
+        "shippingName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "shippingCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "shippingPostalCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20
+        },
+        "shippingPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "shipped", "delivered"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "deviceId",
+        "deviceTitle",
+        "deviceImage",
+        "buyerId",
+        "buyerName",
+        "ownerId",
+        "quantity",
+        "unitPrice",
+        "totalAmount",
+        "paymentMethod",
+        "shippingName",
+        "shippingAddress",
+        "shippingCity",
+        "shippingPostalCode",
+        "shippingPhone",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "User-saved favorite electronic device entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "deviceBrand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "deviceImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300000
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "rentPricePerDay": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "deviceId",
+        "deviceTitle",
+        "deviceBrand",
+        "deviceImage",
+        "originalPrice",
+        "rentPricePerDay",
+        "createdAt"
+      ]
+    },
+    "DeviceNotification": {
+      "title": "DeviceNotification",
+      "description": "Real-time marketplace alert emitted when a user uploads a new electronic device.",
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "deviceBrand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "deviceImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300000
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "buyPrice": {
+          "type": "number"
+        },
+        "rentPricePerDay": {
+          "type": "number"
+        },
+        "forSale": {
+          "type": "boolean"
+        },
+        "forRent": {
+          "type": "boolean"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "deviceId",
+        "deviceTitle",
+        "deviceBrand",
+        "deviceImage",
+        "originalPrice",
+        "buyPrice",
+        "rentPricePerDay",
+        "forSale",
+        "forRent",
+        "ownerId",
+        "ownerName",
+        "createdAt"
+      ]
+    },
+    "InquiryThread": {
+      "title": "InquiryThread",
+      "description": "Private 1-on-1 inquiry thread connecting a prospective buyer or renter with a device owner without exposing PII.",
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "deviceImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300000
+        },
+        "devicePrice": {
+          "type": "number"
+        },
+        "forSale": {
+          "type": "boolean"
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lastMessage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lastSenderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "deviceId",
+        "deviceTitle",
+        "deviceImage",
+        "devicePrice",
+        "forSale",
+        "buyerId",
+        "buyerName",
+        "sellerId",
+        "sellerName",
+        "lastMessage",
+        "lastSenderId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InquiryMessage": {
+      "title": "InquiryMessage",
+      "description": "Immutable message inside a buyer-seller inquiry thread.",
+      "type": "object",
+      "properties": {
+        "threadId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "threadId",
+        "buyerId",
+        "sellerId",
+        "senderId",
+        "senderName",
+        "text",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account documents indexed by Firebase Auth UID."
+    },
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/Device" },
+      "description": "Marketplace electronic device listings available for purchase and/or rental."
+    },
+    "/rentals/{rentalId}": {
+      "schema": { "$ref": "#/entities/Rental" },
+      "description": "Device rental reservations connecting renters and device owners."
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Device purchase orders with shipping details and fulfillment state."
+    },
+    "/wishlists/{wishlistItemId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Saved favorite electronic devices owned by individual users."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/DeviceNotification" },
+      "description": "Real-time notifications broadcast whenever a user uploads a new electronic device."
+    },
+    "/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/InquiryThread" },
+      "description": "Private 1-on-1 inquiry threads between prospective buyers and device sellers."
+    },
+    "/threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/InquiryMessage" },
+      "description": "Chronological messages inside a buyer-seller inquiry thread."
+    }
+  }
+}
+
